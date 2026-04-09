@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
 import useCartStore from "../features/cart/hooks/useCartStore";
 
+
 export default function CartPage() {
     const items = useCartStore((s) => s.items);
     const updateQuantity = useCartStore((s) => s.updateQuantity);
     const removeFromCart = useCartStore((s) => s.removeFromCart);
     const clearCart = useCartStore((s) => s.clearCart);
 
+    console.log('cart items => ' , items);
+    
     const totalPrice = items.reduce(
         (sum, item) => sum + item.price * item.quantity,
         0
@@ -121,7 +124,9 @@ export default function CartPage() {
                                             onClick={() =>
                                                 updateQuantity(item.id, item.quantity - 1)
                                             }
-                                            className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary-600 transition-colors"
+                                            className={`w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary-600 transition-colors
+                                                 ${item.quantity == 1 ?"cursor-not-allowed opacity-40 font-normal ":"cursor-pointer opacity-100 font-extrabold"}
+                                                `}
                                         >
                                             −
                                         </button>
@@ -130,9 +135,12 @@ export default function CartPage() {
                                         </span>
                                         <button
                                             onClick={() =>
-                                                updateQuantity(item.id, item.quantity + 1)
+                                                updateQuantity(item.id, item.quantity + 1  )
                                             }
-                                            className="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary-600 transition-colors"
+                                            className={`w-8 h-8 flex items-center justify-center text-gray-500 hover:text-primary-600 transition-colors 
+                                                 ${ item.quantity == item.stock ? "cursor-not-allowed opacity-40 font-normal":"cursor-pointer opacity-100 font-extrabold" }
+
+                                                `}
                                         >
                                             +
                                         </button>
