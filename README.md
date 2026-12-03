@@ -55,15 +55,15 @@ src/
 
 ## Pages
 
-| Page | Route | Status |
-|------|-------|--------|
-| Home | `/` | ✅ Complete |
-| Products | `/products` | ⚠️ Filters not wired |
-| Product Details | `/products/:id` | ⚠️ No reviews |
-| Cart | `/cart` | ⚠️ Quantity bug |
-| Wishlist | `/wishlist` | ⚠️ Partial logic |
-| Compare | `/compare` | ⚠️ Basic layout only |
-| Checkout | `/checkout` | ⚠️ No validation |
+| Page            | Route           | Status               |
+| --------------- | --------------- | -------------------- |
+| Home            | `/`             | ✅ Complete          |
+| Products        | `/products`     | ⚠️ Filters not wired |
+| Product Details | `/products/:id` | ⚠️ No reviews        |
+| Cart            | `/cart`         | ⚠️ Quantity bug      |
+| Wishlist        | `/wishlist`     | ⚠️ Partial logic     |
+| Compare         | `/compare`      | ⚠️ Basic layout only |
+| Checkout        | `/checkout`     | ⚠️ No validation     |
 
 ## Student Tasks
 
